@@ -5,7 +5,7 @@
 - **Repository:** [LachicACarl/Flowspace](https://github.com/LachicACarl/Flowspace)
 - **Visibility:** Private, verified with authenticated GitHub CLI.
 - **Default branch:** `main`.
-- **Remote branches:** `main` at `2272ca4e39a7955912c11e5530dfd463f2ea4fa8`; `feature/flowspace-mascot-idle-animation` at `5f495b0aeff2f923bf9be6bd7e261ba7345bdc37` at PR creation.
+- **Remote branches:** `main` at `2272ca4e39a7955912c11e5530dfd463f2ea4fa8`; the feature branch was updated to `daf686b7521796a1706b66e2514515fe03f0999c` before this report-only revision.
 - **Other local branches:** `feature/flowspace-browser-verification` and `fix/flowspace-security-remediation`; these are not currently advertised as remote branches.
 
 ## 2. Main Branch Establishment
@@ -16,9 +16,10 @@
 
 - **Main commit:** `2272ca4e39a7955912c11e5530dfd463f2ea4fa8`
 - **Feature branch commit at PR creation:** `5f495b0aeff2f923bf9be6bd7e261ba7345bdc37`
+- **Feature implementation/CI commit:** `daf686b7521796a1706b66e2514515fe03f0999c`
 - **Merge base:** `2272ca4e39a7955912c11e5530dfd463f2ea4fa8`
-- **Ahead/behind:** Feature was 5 commits ahead and 0 behind `main` at PR creation.
-- **Diff:** `git diff --stat main...feature/flowspace-mascot-idle-animation` showed only the mascot component, placements, animation styles, E2E tests, and mascot review report. `git diff --check` passed. Main’s workflow/bootstrap changes are not part of the feature diff.
+- **Ahead/behind:** At CI-tested commit `daf686b7521796a1706b66e2514515fe03f0999c`, the feature branch was 6 commits ahead and 0 behind `main`; this report-only update adds one more feature-branch commit.
+- **Diff:** The PR contains the mascot component, placements, animation styles, E2E tests, mascot and repository reports, branching/CI documentation, and the hosted-browser CI adjustment. These are the requested feature and repository setup changes; no unrelated application behavior was modified. `git diff --check main...feature/flowspace-mascot-idle-animation` passed.
 - **Feature merged into main:** No.
 
 ## 4. CI Configuration
@@ -28,7 +29,7 @@ Created `.github/workflows/ci.yml`, triggered by pull requests targeting `main`,
 - **`frontend`:** Node.js 22, lockfile-based `npm ci`, ESLint, TypeScript, Vitest, production build, `npm audit --audit-level=low`, and the configured Playwright suite with one worker. The suite includes both editor and mascot tests. Local verification uses Edge; hosted Linux CI uses Playwright's bundled Chromium to avoid apt mirror dependency downloads.
 - **`backend`:** Python 3.12, requirements installation, pytest, and Python compilation.
 
-**GitHub Actions results:** The initial `main` push run [46665833305](https://github.com/LachicACarl/Flowspace/actions/runs/46665833305) failed in the Microsoft Edge/system-dependency installation step when Ubuntu package mirrors timed out fetching fonts. Its backend job and earlier frontend steps passed. The first mascot PR run [46666512258](https://github.com/LachicACarl/Flowspace/actions/runs/46666512258) used that workflow and was still running at the time of writing. The PR branch updates the existing workflow to use bundled Chromium on `ubuntu-24.04` and Node 24 compatible action releases; the new PR run must be checked before merge.
+**GitHub Actions results:** The initial `main` push run [46665833305](https://github.com/LachicACarl/Flowspace/actions/runs/46665833305) failed in Edge system-dependency installation when Ubuntu package mirrors timed out fetching fonts. Its backend job and earlier frontend steps passed. The first mascot PR run [46666512258](https://github.com/LachicACarl/Flowspace/actions/runs/46666512258) failed for the same setup reason. After changing hosted CI to bundled Chromium on `ubuntu-24.04`, PR run [46668602542](https://github.com/LachicACarl/Flowspace/actions/runs/46668602542) passed both `frontend` and `backend`, including all Playwright tests, on commit `daf686b7521796a1706b66e2514515fe03f0999c`. The report-only update after this run triggers a fresh required-check run; confirm its live status before merge.
 
 ## 5. Branch Protection
 
@@ -54,9 +55,9 @@ Local checks passed: lint, typecheck, 12 frontend unit tests, production build, 
 - **Source:** `feature/flowspace-mascot-idle-animation`
 - **Target:** `main`
 - **Status:** Open, draft; no merge performed.
-- **Required checks:** `frontend`, `backend`; the initial run encountered the browser-install failure described above. A rerun with the updated hosted-browser setup is required.
+- **Required checks:** `frontend` and `backend` passed in run [46668602542](https://github.com/LachicACarl/Flowspace/actions/runs/46668602542) for the implementation/CI commit. A fresh run is required for the final documentation-only PR head.
 - **Independent review:** Pending.
 
 ## 8. Final Recommendation
 
-**CONDITIONALLY READY** - the stable branch, workflow, branch protection, and draft PR are established. Local checks pass and the feature ancestry is based on `main`. The initial CI run exposed a hosted-browser setup failure; the PR updates that setup. Do not merge until the updated required checks pass and an independent reviewer approves.
+**CONDITIONALLY READY** - the stable branch, workflow, branch protection, and draft PR are established. Local checks pass and the updated `frontend` and `backend` jobs passed. A new CI run is required for the final documentation-only commit, and an independent reviewer must approve. Do not merge until both conditions are met.

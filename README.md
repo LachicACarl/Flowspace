@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). Demo sign in routes directly to the workspace. `VITE_USE_MOCKS=true` uses local mock services; `VITE_API_BASE_URL` sets the API URL.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The Vite dev and preview servers bind to loopback only. Demo sign in routes directly to the workspace. `VITE_USE_MOCKS=true` uses local mock services; `VITE_API_BASE_URL` sets the API URL. `VITE_*` values are bundled into browser code: never put secrets in frontend environment variables.
 
 ## API
 
@@ -37,4 +37,4 @@ Dashboard, pages and editable document canvas, quick notes, favorites, recent pa
 - `backend/app/api/v1/endpoints`: mock REST endpoint contracts
 - `docs`: project notes
 
-BlockNote dependencies are included for the editor integration phase; the current editor uses a lightweight content-editable canvas to keep the first-run bundle and editing behavior simple.
+The document editor uses BlockNote. Documents and account changes remain demonstration-only; the editor stores drafts in browser local storage and does not send them to the backend.

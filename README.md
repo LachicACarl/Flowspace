@@ -39,6 +39,15 @@ Dashboard, pages and editable document canvas, quick notes, favorites, recent pa
 
 The document editor uses BlockNote. Documents and account changes remain demonstration-only; the editor stores drafts in browser local storage and does not send them to the backend.
 
+## Development workflow
+
+- `main` is the stable production branch.
+- `feature/*` and `fix/*` branches hold isolated development work.
+- Open a pull request to `main` for automated checks and independent review.
+- Merge only after required checks pass, review is approved, and conversations are resolved.
+
+See [repository branching and CI](docs/repository-branching-and-ci.md) for the workflow details.
+
 ## Verification
 
 ```powershell

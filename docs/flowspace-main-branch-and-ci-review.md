@@ -29,7 +29,7 @@ Created `.github/workflows/ci.yml`, triggered by pull requests targeting `main`,
 - **`frontend`:** Node.js 22, lockfile-based `npm ci`, ESLint, TypeScript, Vitest, production build, `npm audit --audit-level=low`, and the configured Playwright suite with one worker. The suite includes both editor and mascot tests. Local verification uses Edge; hosted Linux CI uses Playwright's bundled Chromium to avoid apt mirror dependency downloads.
 - **`backend`:** Python 3.12, requirements installation, pytest, and Python compilation.
 
-**GitHub Actions results:** The initial `main` push run [46665833305](https://github.com/LachicACarl/Flowspace/actions/runs/46665833305) failed in Edge system-dependency installation when Ubuntu package mirrors timed out fetching fonts. Its backend job and earlier frontend steps passed. The first mascot PR run [46666512258](https://github.com/LachicACarl/Flowspace/actions/runs/46666512258) failed for the same setup reason. After changing hosted CI to bundled Chromium on `ubuntu-24.04`, PR run [46668602542](https://github.com/LachicACarl/Flowspace/actions/runs/46668602542) passed both jobs on commit `daf686b7521796a1706b66e2514515fe03f0999c`. The latest completed PR run [46669230617](https://github.com/LachicACarl/Flowspace/actions/runs/46669230617) also passed both `frontend` and `backend`, including all Playwright tests, on report commit `65d998145aacbdb00426cbe6861680cbb939d3a5`. A further report-only commit will trigger another run; confirm its live status before merge.
+**GitHub Actions results:** The initial `main` push run [46665833305](https://github.com/LachicACarl/Flowspace/actions/runs/46665833305) failed in Edge system-dependency installation when Ubuntu package mirrors timed out fetching fonts. Its backend job and earlier frontend steps passed. The first mascot PR run [46666512258](https://github.com/LachicACarl/Flowspace/actions/runs/46666512258) failed for the same setup reason. After changing hosted CI to bundled Chromium on `ubuntu-24.04`, PR run [46668602542](https://github.com/LachicACarl/Flowspace/actions/runs/46668602542) passed both jobs on commit `daf686b7521796a1706b66e2514515fe03f0999c`. PR run [46669230617](https://github.com/LachicACarl/Flowspace/actions/runs/46669230617) passed both jobs on report commit `65d998145aacbdb00426cbe6861680cbb939d3a5`. Latest completed run [46669802577](https://github.com/LachicACarl/Flowspace/actions/runs/46669802577) passed `frontend` and `backend`, including Playwright, on commit `da836c5c1ec600ddc56282b144d71f917817ab8b`. This final report-only update triggers another run; its live status must be checked before merge.
 
 ## 5. Branch Protection
 
@@ -55,7 +55,7 @@ Local checks passed: lint, typecheck, 12 frontend unit tests, production build, 
 - **Source:** `feature/flowspace-mascot-idle-animation`
 - **Target:** `main`
 - **Status:** Open, draft; no merge performed.
-- **Required checks:** `frontend` and `backend` passed in latest completed run [46669230617](https://github.com/LachicACarl/Flowspace/actions/runs/46669230617). A final report-only update triggers another run.
+- **Required checks:** `frontend` and `backend` passed in latest completed run [46669802577](https://github.com/LachicACarl/Flowspace/actions/runs/46669802577). This final report-only update triggers another run.
 - **Independent review:** Pending.
 
 ## 8. Final Recommendation

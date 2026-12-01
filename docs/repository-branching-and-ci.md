@@ -14,14 +14,14 @@ Flowspace is a monorepo with a React, Vite, and TypeScript frontend in `frontend
 
 ## CI pipeline
 
-`.github/workflows/ci.yml` runs for pull requests targeting `main`, pushes to `main`, and manual dispatch. The `frontend` job uses Node.js 22 and `npm ci`, then runs lint, TypeScript checking, Vitest, a production build, `npm audit`, and the Playwright suite in Microsoft Edge. The `backend` job uses Python 3.12, installs `backend/requirements.txt`, runs pytest, and compiles the application and tests.
+`.github/workflows/ci.yml` runs for pull requests targeting `main`, pushes to `main`, and manual dispatch. The `frontend` job uses Node.js 22 and `npm ci`, then runs lint, TypeScript checking, Vitest, a production build, `npm audit`, and the Playwright suite using bundled Chromium on hosted Linux. Local browser verification continues to use Edge through the same Playwright configuration. The `backend` job uses Python 3.12, installs `backend/requirements.txt`, runs pytest, and compiles the application and tests.
 
-Both jobs use read-only repository permissions. The browser job uses the existing Playwright configuration and runs with one worker to reduce browser flakiness on hosted runners. The app has no secrets configured in CI.
+Both jobs use read-only repository permissions. The browser job uses the existing Playwright configuration and runs with one worker to reduce browser flakiness on hosted runners. The app has no secrets configured in CI. Chromium is installed without apt system-dependency installation because Ubuntu package mirror timeouts blocked the initial Edge setup.
 
 ## Required checks and branch protection
 
-The intended required check contexts are `frontend` and `backend`. `main` should require pull requests, one independent approval, passing checks, resolved conversations, and disallow force pushes and branch deletion. The effective settings and permission limitations are recorded in `docs/flowspace-main-branch-and-ci-review.md` after repository configuration is verified.
+GitHub branch protection is enabled on `main`. It requires pull requests, one independent approval, the `frontend` and `backend` checks, and resolved conversations. Stale reviews are dismissed, administrators are included, and force pushes and branch deletion are disabled. The up-to-date requirement is off. GitHub rejected a push-restriction allow-list because this is a personal repository; requiring pull requests still blocks direct branch updates.
 
 ## Mascot feature pull request
 
-The mascot work remains on `feature/flowspace-mascot-idle-animation` for independent review. Its pull request reference and live check status are recorded in [the final repository review](flowspace-main-branch-and-ci-review.md) after creation. It is not merged automatically.
+The mascot work remains on `feature/flowspace-mascot-idle-animation` for independent review. The draft pull request is [#1](https://github.com/LachicACarl/Flowspace/pull/1), targeting `main`. Live check status and review limitations are recorded in [the final repository review](flowspace-main-branch-and-ci-review.md). It is not merged automatically.

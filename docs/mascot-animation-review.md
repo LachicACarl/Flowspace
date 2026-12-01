@@ -77,4 +77,10 @@ Checked on 2026-12-01 after fetching `origin`:
 7. **Pull request:** None created. Without an authenticated GitHub session and a verified target branch, a pull request could not be safely prepared or checked.
 8. **Remaining limitations:** Default branch, remote workflow configuration and runs, and PR state remain unverified. Do not merge until the repository owner confirms the target branch and required checks are run in the intended CI environment.
 
-Documentation-only report updates were pushed to the same feature branch. The final post-push `git ls-remote` confirmed the remote feature tip matched local `HEAD`, and the worktree was clean. The local/remote equality at `9390310` above records the state before those documentation-only commits. No force-push or base-branch write occurred.
+Documentation-only report updates were pushed to the same feature branch. The final post-push `git ls-remote` confirmed the remote feature tip matched local `HEAD`, and the worktree was clean. The local/remote equality at `9390310` above records the state before those documentation-only commits. No force-push or base-branch write occurred during that earlier review.
+
+## Repository Setup Follow-up (2026-12-01)
+
+Authenticated GitHub verification established `main` as the repository default using the complete pre-mascot project commit `b8a60321780e4bd8fc189126aa2e9465b990848b`. The mascot feature branch contains the CI bootstrap commit from `main`; its merge base is the current main tip, and its diff remains limited to mascot changes at PR creation. Draft PR [#1](https://github.com/LachicACarl/Flowspace/pull/1) targets `main` and has not been merged.
+
+Branch protection now requires a pull request, one independent approval, the `frontend` and `backend` checks, and resolved conversations; force pushes and branch deletion are disabled. The first Actions run failed while apt mirrors timed out fetching Edge system fonts. The PR updates the existing workflow to use Playwright's bundled Chromium on hosted Linux while local verification remains on Edge. The rerun and independent review must pass before merge. See [the repository and CI review](flowspace-main-branch-and-ci-review.md) for run details.

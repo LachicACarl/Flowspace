@@ -71,3 +71,12 @@ The API surface includes the requested nine domains. These endpoints remain stat
 ## Production readiness
 
 **Not production ready.** The dependency audit and local development-server exposure findings are remediated, and contract/test coverage improved. Missing authentication, authorization, durable persistence, real-browser editor verification, and the oversized editor chunk remain material limitations. No production deployment should be inferred from these local checks.
+
+## Modified files
+
+Changes relative to the branch baseline:
+
+- Root/docs: `.gitignore`, `README.md`, `docs/architecture.md`, `docs/technical-audit.md`, `docs/remediation-report.md`
+- Backend: `backend/README.md`, `backend/app/api/v1/endpoints/routes.py`, `backend/app/main.py`, `backend/app/schemas/{attachment,auth,block,common,database,page,search,task,user,workspace}.py`, `backend/tests/test_api.py`
+- Frontend configuration: `frontend/eslint.config.js`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/vite.config.ts`, `frontend/vitest.config.ts`, `frontend/vitest.setup.ts`; removed tracked generated `frontend/tsconfig.app.tsbuildinfo`
+- Frontend app: `frontend/src/layouts/WorkspaceLayout.tsx`, `frontend/src/styles.css`, `frontend/src/types/api.ts`, `frontend/src/pages/{Admin,Auth,Database,Editor,Pages,Tasks}.tsx`, `frontend/src/pages/{Admin,Database,Editor,Tasks}.test.tsx`, and `frontend/src/services/{attachment,auth,client,database,page,search,services,task,user,workspace}.service.ts` (with `client.test.ts`)

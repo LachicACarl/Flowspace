@@ -8,3 +8,5 @@ __pycache__/
 
 *.tsbuildinfo
 .audit-*.json
+frontend/test-results/
+frontend/playwright-report/

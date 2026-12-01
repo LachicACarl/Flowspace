@@ -20,7 +20,7 @@ Both jobs use read-only repository permissions. The browser job uses the existin
 
 ## Required checks and branch protection
 
-GitHub branch protection is enabled on `main`. It requires pull requests, one independent approval, the `frontend` and `backend` checks, and resolved conversations. Stale reviews are dismissed, administrators are included, and force pushes and branch deletion are disabled. The up-to-date requirement is off. GitHub rejected a push-restriction allow-list because this is a personal repository; requiring pull requests still blocks direct branch updates.
+GitHub branch protection is enabled on `main`. It requires pull requests, one independent approval, the `frontend` and `backend` checks, and resolved conversations. Stale reviews are dismissed, administrators are included, and force pushes and branch deletion are disabled. The up-to-date requirement is on. GitHub rejected a push-restriction allow-list because this is a personal repository; requiring pull requests still blocks direct branch updates.
 
 ## Mascot feature pull request
 

@@ -48,9 +48,10 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run test:e2e
 cd ../backend
 python -m pytest -q
 python -m compileall -q app tests
 ```
 
-The remediation branch and remaining findings are documented in [the technical remediation report](docs/remediation-report.md). The editor production chunk is still large, and the API remains stateless demo data; passing these checks does not mean the app is production ready.
+`npm run test:e2e` rebuilds and tests the production preview in installed Microsoft Edge. See [browser verification](docs/browser-verification.md), [bundle measurements](docs/bundle-optimization.md), and the proposed [authentication and persistence design](docs/auth-persistence-design.md). The editor production chunk is still large, and the API remains stateless demo data; passing these checks does not mean the app is production ready.

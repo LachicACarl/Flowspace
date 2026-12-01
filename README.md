@@ -38,3 +38,19 @@ Dashboard, pages and editable document canvas, quick notes, favorites, recent pa
 - `docs`: project notes
 
 The document editor uses BlockNote. Documents and account changes remain demonstration-only; the editor stores drafts in browser local storage and does not send them to the backend.
+
+## Verification
+
+```powershell
+cd frontend
+npm audit
+npm run lint
+npm run typecheck
+npm test
+npm run build
+cd ../backend
+python -m pytest -q
+python -m compileall -q app tests
+```
+
+The remediation branch and remaining findings are documented in [the technical remediation report](docs/remediation-report.md). The editor production chunk is still large, and the API remains stateless demo data; passing these checks does not mean the app is production ready.

@@ -1,15 +1,15 @@
 # Flowspace Technical Audit
 
 **Audit date:** 2026-12-01  
-**Scope:** Static source/configuration review, `npm audit`, frontend tests and production build, FastAPI tests and OpenAPI inspection. No browser automation was available; visual rendering and browser console behavior were not directly verified. No application code or dependency versions were changed. Two backend contract tests were added without changing runtime behavior.
+**Baseline:** Original pre-remediation audit. Findings and evidence below describe that baseline. Current status and verification are recorded in [the remediation report](remediation-report.md).
 
 ## 1. Executive summary
 
-Flowspace is a runnable prototype, not a production-ready workspace product. The repository has a clear frontend/backend split and all nine requested API domains have route coverage. Current verification is positive: frontend tests pass (2), backend tests pass (5), and the production build completes.
+At baseline, Flowspace was a runnable prototype, not a production-ready workspace product. The repository had a clear frontend/backend split and route coverage for all nine requested API domains. Baseline verification reported 2 frontend tests, 5 backend tests, and a successful production build. Current verification is summarized in the linked remediation report.
 
-The principal risks are the vulnerable development toolchain and misleadingly complete interactions. `npm audit` reports 33 affected package records: 2 critical, 1 high, 30 moderate. The two critical records are in Vitest/Tinypool test dependencies. The application itself has no real auth or persistence, as intended, but several modules are not connected to the API services and UI operations remain local-only. The backend's mock detail lookups return unrelated sample records for unknown IDs, and its OpenAPI schemas are mostly inferred/untyped.
+The principal baseline risks were the vulnerable development toolchain and misleadingly complete interactions. `npm audit` reported 33 affected package records: 2 critical, 1 high, 30 moderate. The two critical records were in Vitest/Tinypool test dependencies. The application has no real auth or persistence, as intended, and UI operations are demonstrations. At baseline, mock detail lookups returned unrelated sample records for unknown IDs and OpenAPI schemas were mostly inferred/untyped. Remediation status: dependency audit is now clean, route/schema validation was improved, unknown records now return 404, and additional UI/API tests pass. Authentication and persistence remain intentionally unimplemented; see the current report for residual risks.
 
-**Production readiness: Not ready.** Treat as a local demonstration only. Before exposing development servers to a network, update/contain the Vite toolchain and test dependencies. Before any production launch, implement and independently review authentication, authorization, persistence, response contracts, and full interaction tests.
+**Baseline production readiness: Not ready.** Treat as a local demonstration only. The Vite toolchain and dev host exposure findings are now remediated; before any production launch, implement and independently review authentication, authorization, persistence, and full interaction tests.
 
 ## 2. Repository structure and setup
 
@@ -17,7 +17,7 @@ The repo has `frontend/` (React/Vite/TypeScript), `backend/` (FastAPI/Pydantic),
 
 `README.md` is stale: it says the current editor is content-editable and BlockNote is for a future phase, while `frontend/src/pages/Editor.tsx` currently renders BlockNote. It also contains corrupted punctuation in the shortcut description (`Ctrl/?+K`). Several source files show question marks in place of intended punctuation and emoji, including `WorkspaceLayout.tsx`, `Pages.tsx`, and API mock labels; inspect source encoding/content before a polish pass.
 
-`.gitignore` excludes `.env`, `node_modules`, build output, and Python artifacts. No `.env` file or real credential was found in the reviewed tree. `VITE_*` variables are client-visible by Vite design and must never contain secrets.
+`.gitignore` excludes `.env`, `node_modules`, build output, and Python artifacts. No `.env` file or real credential was found in the reviewed tree. `VITE_*` variables are client-visible by Vite design and must never contain secrets. Remediation binds the Vite dev and preview servers to loopback and rejects an unapproved Host header.
 
 ## 3. Frontend findings
 

@@ -1,0 +1,1 @@
+export function Brand({small=false}:{small?:boolean}){return <div className="brand"><div className="brand-mascot"><img src="/assets/mascot.png" alt="Flowspace sleepy blue creature"/></div>{!small&&<div><div className="brand-name">flowspace<span>?</span></div><div className="brand-caption">a little room to think</div></div>}</div>}

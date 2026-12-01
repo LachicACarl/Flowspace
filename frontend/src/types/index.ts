@@ -1,0 +1,3 @@
+export type Task = {id:string; title:string; project:string; status:'Todo'|'In progress'|'Done'; priority:'Low'|'Medium'|'High'; due:string};
+export type Page = {id:string; title:string; icon:string; updated:string; category:string};
+export type Account = {id:string; name:string; email:string; role:'Super Admin'|'Admin'|'Editor'|'Viewer'; status:'Active'|'Inactive'; created:string; lastActive:string};

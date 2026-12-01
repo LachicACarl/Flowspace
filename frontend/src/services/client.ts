@@ -1,0 +1,4 @@
+const base=import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1';
+export class ApiError extends Error { constructor(message:string,public status:number){super(message);this.name='ApiError';} }
+export async function request<T>(path:string,init?:RequestInit):Promise<T>{const response=await fetch(`${base}${path}`,{...init,headers:{'Content-Type':'application/json',...init?.headers}});if(!response.ok){const body=await response.json().catch(()=>({}));throw new ApiError(body.detail??'Something went wrong. Please try again.',response.status);}return response.json() as Promise<T>;}
+export const mockMode=import.meta.env.VITE_USE_MOCKS!=='false';

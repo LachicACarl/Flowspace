@@ -1,3 +1,3 @@
-import {tasks} from '../data/mock';import {mockMode,request} from './client';
-const wait=<T,>(data:T)=>new Promise<T>(resolve=>setTimeout(()=>resolve(data),180));
-export const taskService={list:()=>mockMode?wait(tasks):request('/tasks')};
+import {tasks} from '../data/mock';import {mockMode,request} from './client';import type {Task} from '../types';import type {ApiTask,DemoList,TaskPriority,TaskStatus} from '../types/api';
+const wait=<T,>(data:T)=>new Promise<T>(resolve=>setTimeout(()=>resolve(data),100));const toTask=(t:ApiTask):Task=>({...t,project:'Personal',due:t.due_date??'No due date'});
+export const taskService={list:async():Promise<Task[]>=>mockMode?wait(tasks):request<DemoList<ApiTask>>('/tasks').then(r=>r.items.map(toTask)),create:(title:string)=>mockMode?wait<Task>({id:`t${Date.now()}`,title,project:'Personal',status:'Todo',priority:'Medium',due:'Today'}):request<ApiTask>('/tasks',{method:'POST',body:JSON.stringify({title,status:'Todo' as TaskStatus,priority:'Medium' as TaskPriority})}).then(toTask),update:(id:string,body:Partial<Pick<ApiTask,'title'|'status'|'priority'|'due_date'>>)=>mockMode?wait(undefined):request<ApiTask>(`/tasks/${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify(body)}),remove:(id:string)=>mockMode?wait(undefined):request<void>(`/tasks/${encodeURIComponent(id)}`,{method:'DELETE'})};

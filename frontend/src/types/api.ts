@@ -1,0 +1,15 @@
+export type UserRole = 'Super Admin' | 'Admin' | 'Editor' | 'Viewer';
+export type UserStatus = 'Active' | 'Inactive';
+export type TaskStatus = 'Todo' | 'In progress' | 'Done';
+export type TaskPriority = 'Low' | 'Medium' | 'High';
+export type DemoList<T> = { items: T[]; total: number; demo: true };
+export type ApiUser = { id:string; name:string; email:string; role:UserRole; status:UserStatus; created_at:string; last_active?:string|null; demo:boolean };
+export type ApiWorkspace = { id:string; name:string; owner_id:string; created_at:string; demo:boolean };
+export type ApiPage = { id:string; title:string; icon:string; workspace_id:string; updated_at:string; demo:boolean };
+export type ApiBlock = { id:string; type:string; content:Record<string,unknown> };
+export type ApiTask = { id:string; title:string; status:TaskStatus; priority:TaskPriority; due_date:string|null; demo:boolean };
+export type ApiDatabase = { id:string; name:string; workspace_id:string; row_count:number; demo:boolean };
+export type ApiDatabaseRow = { id:string; database_id:string; properties:Record<string,unknown>; demo:boolean };
+export type ApiSearchResult = {type:'page'|'task'|'database';id:string;title:string};
+export type ApiSearchResponse = {query:string;results:ApiSearchResult[];demo:boolean};
+export type ApiMessage = {message:string;demo:boolean};

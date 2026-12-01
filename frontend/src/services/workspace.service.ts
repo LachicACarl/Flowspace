@@ -1,3 +1,4 @@
-import {mockMode,request} from './client';
-const wait=<T,>(data:T)=>new Promise<T>(resolve=>setTimeout(()=>resolve(data),180));
-export const workspaceService={list:()=>mockMode?wait([{id:'w1',name:'Maya?s workspace'}]):request('/workspaces')};
+import {mockMode,request} from './client';import type {ApiWorkspace,DemoList} from '../types/api';
+const demo:ApiWorkspace={id:'ws_demo',name:"Maya's workspace",owner_id:'usr_demo_1',created_at:'2025-01-12T09:00:00Z',demo:true};
+const wait=<T,>(data:T)=>new Promise<T>(resolve=>setTimeout(()=>resolve(data),100));
+export const workspaceService={list:()=>mockMode?wait([demo]):request<DemoList<ApiWorkspace>>('/workspaces').then(r=>r.items),get:(id:string)=>mockMode?wait(demo):request<ApiWorkspace>(`/workspaces/${encodeURIComponent(id)}`),create:(name:string)=>mockMode?wait({...demo,id:`ws_${Date.now()}`,name}):request<ApiWorkspace>('/workspaces',{method:'POST',body:JSON.stringify({name})}),update:(id:string,name:string)=>mockMode?wait({...demo,name}):request<ApiWorkspace>(`/workspaces/${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify({name})}),remove:(id:string)=>mockMode?wait(undefined):request<void>(`/workspaces/${encodeURIComponent(id)}`,{method:'DELETE'})};

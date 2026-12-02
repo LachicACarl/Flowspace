@@ -1,14 +1,14 @@
 # Flowspace Next Development Roadmap
 
-**Status checked:** 2026-12-01  
+**Status checked:** 2026-12-02
 **Scope:** Planning only. No Supabase, database, R2, or production integration is implemented by this document.
 
 ## Current Verified Project Status
 
-- Repository: private `LachicACarl/Flowspace`; default branch is `main` at `2272ca4`.
-- Current checkout: `feature/flowspace-mascot-idle-animation` at `5a2d1b2`, clean before this roadmap file was added.
-- Mascot PR [#1](https://github.com/LachicACarl/Flowspace/pull/1) is open, draft, and not merged. GitHub reports `REVIEW_REQUIRED`; its latest frontend and backend CI checks passed in [run 46670891577](https://github.com/LachicACarl/Flowspace/actions/runs/46670891577). Independent approval remains required.
-- Local `main` matches `origin/main` at `2272ca4`. Because PR #1 is not merged, this task did not switch to or update `main` and did not run the post-merge verification suite. No changes were pushed.
+- Repository: private `LachicACarl/Flowspace`; `origin/main` includes PR #1 merge commit `cb240d893b7aef4b70835b5c8a15fab4c514fade` (`cb240d8`).
+- Current checkout: `feature/flowspace-mascot-idle-animation` at `3ff5e6f` (the roadmap preservation commit). This branch contains the mascot feature and the preserved roadmap. Its worktree was clean before this update. The checked-out feature branch has not been synchronized to the merge commit.
+- Mascot PR [#1](https://github.com/LachicACarl/Flowspace/pull/1) is merged into `main`. The merge commit is an ancestor of `origin/main`.
+- Local `main` remains at `2272ca4`, while `origin/main` is at `cb240d8`; local `main` is therefore behind and does not yet contain the merge. Post-merge verification on a synchronized local `main` has not been recorded here. No changes were pushed as part of the roadmap work.
 - The repository CI workflow validates frontend lint, typecheck, unit tests, build, audit, Playwright, backend pytest, and Python compilation. Hosted browser tests use bundled Chromium; local Playwright verification uses Edge.
 
 ## Completed Features
@@ -17,13 +17,13 @@ Verified in the source tree, while distinguishing demo behavior from production 
 
 - React/Vite/TypeScript application with workspace navigation and dashboard, pages/editor, tasks, databases, search, authentication UI, and account administration UI.
 - BlockNote editor interactions for text, headings, lists, checklists, and code blocks; browser tests cover editor and responsive routes.
-- Mascot component, accessible reduced-motion animation, responsive placements, and failed-image fallback are present on the feature branch in PR #1. They are not yet on `main`.
+- Mascot component, accessible reduced-motion animation, responsive placements, and failed-image fallback were merged into `main` in PR #1 at `cb240d8`.
 - FastAPI application exposes versioned route contracts with Pydantic request/response schemas and tests. The current endpoint implementation explicitly marks demo behavior.
 - Lint, typecheck, unit, browser, build, audit, backend test, and Python compilation commands are available and included in CI.
 
 ## Mock-Only or Incomplete Features
 
-These findings are visible in the current source and [architecture notes](architecture.md):
+These findings are visible in the current source and [architecture notes](architecture.md). The mascot merge does not change these implementation gaps:
 
 - **Authentication:** `frontend/src/services/auth.service.ts` returns demo results; the backend auth endpoints in `backend/app/api/v1/endpoints/routes.py` do not create users or sessions. A demo token is not a credential. Password reset and logout do not change account state.
 - **Authorization and membership:** No verified identity, workspace membership enforcement, or permission checks exist. The account-admin UI and “Super Admin” demo role are not security controls.
@@ -34,15 +34,15 @@ These findings are visible in the current source and [architecture notes](archit
 
 ## Prioritized Implementation Phases
 
-Start Phase 1 only after PR #1 is independently approved and merged. Keep the current demo mode available during migration so existing screens remain usable.
+Keep the current demo mode available during migration so existing screens remain usable. PR #1 has been merged; complete Phase 0's local synchronization and post-merge verification before starting implementation work.
 
 ### Phase 0 - Merge and establish the implementation baseline
 
-**Dependency:** Independent approval and merge of PR #1 by the repository maintainers. Do not start backend integration against an unmerged feature branch.
+**Status:** PR #1 has been merged at `cb240d8`. `origin/main` contains that commit; local `main` is still at `2272ca4` and requires a safe fast-forward after confirming a clean worktree.
 
-**Work:** After merge, fetch and fast-forward local `main`, confirm it equals `origin/main`, and run the post-merge verification suite from the project instructions. Record the exact main commit and CI run used as the implementation baseline.
+**Work:** Fetch and fast-forward local `main` only after confirming a clean worktree. Confirm it equals `origin/main`, then run the post-merge verification suite from the project instructions. Record the exact main commit and CI run used as the implementation baseline. Do not use the unsynchronized feature checkout as the production baseline.
 
-**Acceptance:** PR is merged by an authorized reviewer; local `main` equals `origin/main`; required CI checks pass; no uncommitted changes are lost.
+**Acceptance:** PR is merged by an authorized reviewer; local `main` equals `origin/main` at or after `cb240d8`; required CI checks pass; no uncommitted changes are lost.
 
 ### Phase 1 - Decide trust boundaries and create isolated environments
 
@@ -121,7 +121,7 @@ Enable RLS on every exposed application table; revoke broad/default grants; add 
 
 ## Risks and Unresolved Decisions
 
-1. **PR #1 is not merged.** Current application changes are on the feature branch; main is still at `2272ca4`. Independent review is required before implementation work begins.
+1. **Local baseline is not synchronized.** PR #1 is merged and `origin/main` includes `cb240d8`, but local `main` remains at `2272ca4`. Fast-forward and complete post-merge verification before implementation work begins. The current feature checkout remains a separate local branch and is not itself the merged `main` baseline.
 2. **Session storage:** SPA-managed tokens versus BFF HttpOnly cookies changes XSS/CSRF tradeoffs and deployment topology.
 3. **API database access:** The existing design proposes forwarding the verified user JWT through FastAPI to Supabase's data API. Confirm this versus direct database access with transaction-local identity context; never use a shared mutable global client or unscoped service key.
 4. **Workspace roles:** Confirm guest/member roles, invite lifecycle, admin scope, ownership transfer, and what happens to data after membership removal or user deletion.
@@ -134,4 +134,4 @@ Enable RLS on every exposed application table; revoke broad/default grants; add 
 
 ## Recommended Next Milestone
 
-Complete independent review and merge approval for PR #1, then establish a post-merge `main` baseline and rerun the required suite. After that, the next implementation milestone should be a reviewed environment/threat-boundary decision (Phase 1), followed by an isolated local Supabase setup and Auth/JWT prototype. Do not start persistence endpoints until the schema, RLS policies, and deny-path tests are ready.
+Safely fast-forward local `main` to `origin/main` at `cb240d8` and complete the post-merge verification suite. Once that baseline is recorded, the next implementation milestone should be a reviewed environment/threat-boundary decision (Phase 1), followed by an isolated local Supabase setup and Auth/JWT prototype. Do not start persistence endpoints until the schema, RLS policies, and deny-path tests are ready.

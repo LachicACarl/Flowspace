@@ -4,13 +4,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { WorkspaceLayout } from '../layouts/WorkspaceLayout';
 import { Home, GenericPage } from '../pages/Pages';
 import { AuthPage } from '../pages/Auth';
+import { Mascot } from '../components/Mascot';
 
 const EditorPage = lazy(() => import('../pages/Editor').then(module => ({ default: module.EditorPage })));
 const TasksPage = lazy(() => import('../pages/Tasks').then(module => ({ default: module.TasksPage })));
 const DatabasePage = lazy(() => import('../pages/Database').then(module => ({ default: module.DatabasePage })));
 const AdminPage = lazy(() => import('../pages/Admin').then(module => ({ default: module.AdminPage })));
 const queryClient = new QueryClient();
-const Loading = () => <div className="module-state" role="status">Loading workspace view…</div>;
+const Loading = () => <div className="module-state module-loading" role="status"><Mascot animated className="loading-mascot" alt="" /><span>Loading workspace view…</span></div>;
 
 export default function App() {
   return <QueryClientProvider client={queryClient}>

@@ -1,8 +1,6 @@
 from pydantic import BaseModel, Field
-from app.schemas.common import DemoResponse
-from app.schemas.user import UserResponse
 
-Email = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", min_length=5, max_length=254)
+Email = Field(pattern=r"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", min_length=5, max_length=254)
 
 class LoginRequest(BaseModel):
     email: str = Email
@@ -13,12 +11,3 @@ class RegisterRequest(LoginRequest):
 
 class ForgotPasswordRequest(BaseModel):
     email: str = Email
-
-class AuthResponse(DemoResponse):
-    access_token: str
-    token_type: str = "bearer"
-    user: UserResponse
-
-class RegistrationResponse(DemoResponse):
-    message: str
-    user: UserResponse

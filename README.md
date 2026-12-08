@@ -1,66 +1,54 @@
 # Flowspace
 
-A calm productivity workspace starter with a React/Vite frontend and a FastAPI mock API. The supplied blue mascot is used throughout the application. All editable workspace content is currently demonstration data held in browser memory; no database, Supabase authentication, or production account administration is connected.
+Flowspace is a React/Vite frontend and FastAPI API for a productivity workspace.
+
+> **Security status: restricted development mode.** Hardcoded demo identities, fake authentication tokens, seeded account records, and simulated API success responses have been removed from the active application flow. Authentication and workspace data endpoints intentionally fail closed until a real identity provider, JWT verification, persistent database, and row-level authorization are configured.
 
 ## Frontend
 
 ```powershell
 cd frontend
 Copy-Item .env.example .env
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The Vite dev and preview servers bind to loopback only. Demo sign in routes directly to the workspace. `VITE_USE_MOCKS=true` uses local mock services; `VITE_API_BASE_URL` sets the API URL. `VITE_*` values are bundled into browser code: never put secrets in frontend environment variables.
+Open http://127.0.0.1:5173. Set `VITE_API_BASE_URL` to the API URL. Values prefixed with `VITE_` are public browser configuration; never store secrets there.
 
 ## API
 
 ```powershell
 cd backend
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Swagger UI is at [http://localhost:8000/docs](http://localhost:8000/docs). Responses are examples only, not persisted.
+The health endpoint is available at `/api/v1/health`. Authentication, user, workspace, page, task, database, search, and attachment operations return HTTP 503 until their real implementations are configured. This is intentional: no demo account or fabricated session should be used.
 
-## Modules
+## Security implementation plan
 
-Dashboard, pages and editable document canvas, quick notes, favorites, recent pages, tasks (list/board), content database (table/board/list), global search (Ctrl/?+K), sign-in/register/reset UI, workspace navigation, theme toggle, and demonstration account administration.
+1. Connect Supabase Auth and verify JWTs server-side.
+2. Implement workspace membership and PostgreSQL RLS before exposing records.
+3. Add private file storage and authorization-aware attachment handling.
+4. Add security audit events, rate limiting, monitoring, and incident response.
+5. Verify the complete flow with automated authentication, cross-workspace, and denial tests.
 
-## Structure
-
-- `frontend/src/services`: centralized API client and domain service facades
-- `frontend/src/pages`: module screens
-- `backend/app/schemas`: typed request contracts
-- `backend/app/api/v1/endpoints`: mock REST endpoint contracts
-- `docs`: project notes
-
-The document editor uses BlockNote. Documents and account changes remain demonstration-only; the editor stores drafts in browser local storage and does not send them to the backend.
-
-## Development workflow
-
-- `main` is the stable production branch.
-- `feature/*` and `fix/*` branches hold isolated development work.
-- Open a pull request to `main` for automated checks and independent review.
-- Merge only after required checks pass, review is approved, and conversations are resolved.
-
-See [repository branching and CI](docs/repository-branching-and-ci.md) for the workflow details.
+See `docs/auth-persistence-design.md` for the proposed target architecture.
 
 ## Verification
 
 ```powershell
 cd frontend
-npm audit
+npm ci
 npm run lint
 npm run typecheck
 npm test
 npm run build
-npm run test:e2e
 cd ../backend
 python -m pytest -q
 python -m compileall -q app tests
-```
+``
 
-`npm run test:e2e` rebuilds and tests the production preview in installed Microsoft Edge. See [browser verification](docs/browser-verification.md), [bundle measurements](docs/bundle-optimization.md), and the proposed [authentication and persistence design](docs/auth-persistence-design.md). The editor production chunk is still large, and the API remains stateless demo data; passing these checks does not mean the app is production ready.
+Passing these checks does not by itself establish production readiness.

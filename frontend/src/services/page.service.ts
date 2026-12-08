@@ -1,3 +1,18 @@
-import {pages} from '../data/mock';import {mockMode,request} from './client';import type {ApiBlock,ApiPage,DemoList} from '../types/api';
-const wait=<T,>(data:T)=>new Promise<T>(resolve=>setTimeout(()=>resolve(data),100));
-export const pageService={list:()=>mockMode?wait(pages):request<DemoList<ApiPage>>('/pages').then(r=>r.items),get:(id:string)=>mockMode?wait(pages.find(p=>p.id===id)):request<ApiPage>(`/pages/${encodeURIComponent(id)}`),create:(title:string)=>mockMode?wait({id:`p${Date.now()}`,title,icon:'??',updated:'Just now',category:'Personal'}):request<ApiPage>('/pages',{method:'POST',body:JSON.stringify({title,workspace_id:'ws_demo'})}),update:(id:string,body:Partial<Pick<ApiPage,'title'|'icon'>>)=>mockMode?wait(undefined):request<ApiPage>(`/pages/${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify(body)}),remove:(id:string)=>mockMode?wait(undefined):request<void>(`/pages/${encodeURIComponent(id)}`,{method:'DELETE'}),blocks:(id:string)=>mockMode?wait<ApiBlock[]>([]):request<{page_id:string;blocks:ApiBlock[];demo:boolean}>(`/pages/${encodeURIComponent(id)}/blocks`).then(r=>r.blocks),replaceBlocks:(id:string,blocks:ApiBlock[])=>mockMode?wait(undefined):request(`/pages/${encodeURIComponent(id)}/blocks`,{method:'PUT',body:JSON.stringify({blocks})})};
+import { request } from './client';
+import type { ApiBlock, ApiPage } from '../types/api';
+
+type ItemList<T> = { items: T[]; total: number };
+
+export const pageService = {
+  list: () => request<ItemList<ApiPage>>('/pages').then((result) => result.items),
+  get: (id: string) => request<ApiPage>(`/pages/${encodeURIComponent(id)}`),
+  create: (title: string, workspaceId: string) =>
+    request<ApiPage>('/pages', { method: 'POST', body: JSON.stringify({ title, workspace_id: workspaceId }) }),
+  update: (id: string, body: Partial<Pick<ApiPage, 'title' | 'icon'>>) =>
+    request<ApiPage>(`/pages/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(body) }),
+  remove: (id: string) => request<void>(`/pages/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  blocks: (id: string) =>
+    request<{ page_id: string; blocks: ApiBlock[] }>(`/pages/${encodeURIComponent(id)}/blocks`).then((result) => result.blocks),
+  replaceBlocks: (id: string, blocks: ApiBlock[]) =>
+    request<{ page_id: string; blocks: ApiBlock[] }>(`/pages/${encodeURIComponent(id)}/blocks`, { method: 'PUT', body: JSON.stringify({ blocks }) }),
+};

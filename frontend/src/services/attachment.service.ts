@@ -1,4 +1,11 @@
-import {mockMode,request} from './client';
-export type AttachmentPresign={filename:string;content_type:string;size:number};export type AttachmentInfo={id:string;filename:string;content_type:string;size:number;demo:boolean};export type PresignedAttachment={attachment_id:string;upload_url:string;expires_in:number;demo:boolean};
-const wait=<T,>(data:T)=>new Promise<T>(resolve=>setTimeout(()=>resolve(data),100));
-export const attachmentService={presign:(payload:AttachmentPresign)=>mockMode?wait<PresignedAttachment>({attachment_id:'att_demo',upload_url:'https://example.invalid/demo-upload',expires_in:300,demo:true}):request<PresignedAttachment>('/attachments/presign',{method:'POST',body:JSON.stringify(payload)}),get:(id:string)=>mockMode?wait<AttachmentInfo>({id,filename:'demo-attachment.pdf',content_type:'application/pdf',size:184320,demo:true}):request<AttachmentInfo>(`/attachments/${encodeURIComponent(id)}`)};
+import { request } from './client';
+
+export type AttachmentPresign = { filename: string; content_type: string; size: number };
+export type AttachmentInfo = { id: string; filename: string; content_type: string; size: number };
+export type PresignedAttachment = { attachment_id: string; upload_url: string; expires_in: number };
+
+export const attachmentService = {
+  presign: (payload: AttachmentPresign) =>
+    request<PresignedAttachment>('/attachments/presign', { method: 'POST', body: JSON.stringify(payload) }),
+  get: (id: string) => request<AttachmentInfo>(`/attachments/${encodeURIComponent(id)}`),
+};

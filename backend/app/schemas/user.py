@@ -1,11 +1,10 @@
 from typing import Literal
 from pydantic import BaseModel, Field
-from app.schemas.common import DemoResponse
 
-UserRole = Literal["Super Admin", "Admin", "Editor", "Viewer"]
-UserStatus = Literal["Active", "Inactive"]
+UserRole = Literal["owner", "admin", "editor", "viewer"]
+UserStatus = Literal["active", "inactive"]
 
-class UserResponse(DemoResponse):
+class UserResponse(BaseModel):
     id: str
     name: str
     email: str
@@ -16,7 +15,6 @@ class UserResponse(DemoResponse):
 
 class UserUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
-    role: UserRole | None = None
 
 class UserStatusUpdate(BaseModel):
     status: UserStatus

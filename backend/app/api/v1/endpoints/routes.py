@@ -2,13 +2,14 @@ from fastapi import APIRouter, HTTPException, status
 
 router = APIRouter()
 
+
 @router.get("/health", tags=["Health"])
-def health():
+def health() -> dict[str, str]:
     return {"status": "ok", "service": "flowspace-api"}
 
-# Authentication and data operations are intentionally unavailable until
-# real Supabase Auth, JWT verification, persistence, and RLS are configured.
-# Never return fabricated credentials or demonstration user/workspace records.
+
+# Deny all not-yet-implemented API operations. This prevents mock data and
+# fabricated success responses from being mistaken for authenticated records.
 @router.api_route(
     "/{path:path}",
     methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
@@ -17,5 +18,5 @@ def health():
 def unavailable_until_security_is_configured(path: str):
     raise HTTPException(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-        detail="This API operation is disabled until authentication and persistent storage are configured.",
+        detail="This operation is unavailable until real authentication, authorization, and persistent storage are configured.",
     )

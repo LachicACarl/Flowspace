@@ -1,12 +1,26 @@
-import {mockMode,request} from './client';import type {ApiMessage,ApiUser} from '../types/api';
-export type RegisterResult={message:string;user:ApiUser;demo:boolean};
-export type LoginResult={access_token:string;token_type:string;user:ApiUser;demo:boolean};
-const demoUser:ApiUser={id:'usr_demo_1',name:'Maya Chen',email:'maya@flowspace.demo',role:'Super Admin',status:'Active',created_at:'2025-01-12T09:00:00Z',last_active:'Just now',demo:true};
-const wait=<T,>(data:T)=>new Promise<T>(resolve=>setTimeout(()=>resolve(data),100));
-export const authService={
- login:(email:string,password:string)=>mockMode?wait<LoginResult>({access_token:'demo-token-not-for-authentication',token_type:'bearer',user:{...demoUser,email},demo:true}):request<LoginResult>('/auth/login',{method:'POST',body:JSON.stringify({email,password})}),
- register:(name:string,email:string,password:string)=>mockMode?wait<RegisterResult>({message:'Demo response only; no account was created.',user:{...demoUser,name,email,role:'Viewer' as const},demo:true}):request<RegisterResult>('/auth/register',{method:'POST',body:JSON.stringify({name,email,password})}),
- forgotPassword:(email:string)=>mockMode?wait<ApiMessage>({message:'Demo response only; no reset message was sent.',demo:true}):request<ApiMessage>('/auth/forgot-password',{method:'POST',body:JSON.stringify({email})}),
- logout:()=>mockMode?wait<ApiMessage>({message:'Demo response only; no session was changed.',demo:true}):request('/auth/logout',{method:'POST'}),
- me:()=>mockMode?wait(demoUser):request<ApiUser>('/auth/me'),
+import { request } from './client';
+
+export type AuthResult = {
+  access_token: string;
+  refresh_token?: string;
+  token_type: string;
+  expires_in: number;
+  user: {
+    id: string;
+    email?: string;
+    user_metadata?: Record<string, unknown>;
+  };
+};
+
+// Authentication is fail-closed until the Supabase Auth client is configured.
+// Do not fabricate a user, session, token, or successful password-reset result.
+export const authService = {
+  login: (_email: string, _password: string): Promise<AuthResult> =>
+    request<AuthResult>('/auth/login', { method: 'POST', body: JSON.stringify({ email: _email, password: _password }) }),
+  register: (_name: string, _email: string, _password: string): Promise<AuthResult> =>
+    request<AuthResult>('/auth/register', { method: 'POST', body: JSON.stringify({ name: _name, email: _email, password: _password }) }),
+  forgotPassword: (_email: string) =>
+    request<{ message: string }>('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email: _email }) }),
+  logout: () => request<void>('/auth/logout', { method: 'POST' }),
+  me: () => request<AuthResult['user']>('/auth/me'),
 };

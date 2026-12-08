@@ -117,3 +117,27 @@ Validate file size, MIME type, extension/content signature, and image dimensions
 5. **Release:** staging migration rehearsal, backups/restore test, key-rotation drill, security review, audit logging, error monitoring, and rollback plan.
 
 Every phase must preserve local mocks and their existing tests. Production cutover requires all RLS tests, FastAPI authorization tests, browser session/error tests, cross-workspace denial tests, and an explicit data migration/rollback plan. This document alone is not evidence that any control has been implemented.
+
+
+## 11. Current implementation status after demo cleanup
+
+This design remains proposed; the current cleanup branch intentionally keeps the application in restricted mode. No Supabase project configuration or migration files are present in the repository yet.
+
+Before starting the authentication implementation:
+
+- Create or select the Supabase project and confirm its project URL and publishable key through the deployment secret/configuration process.
+- Configure approved local, staging, and production redirect URLs in Supabase Auth.
+- Prefer asymmetric JWT signing keys where supported; record the issuer URL and expected audience for the API verifier.
+- Store only the project URL and publishable key in frontend public configuration. Keep any secret/service key exclusively in backend deployment secrets.
+- Do not enable workspace data routes until JWT verification, request-scoped user identity, database grants, RLS policies, and authorization tests all exist.
+- Do not treat the cleanup branch's HTTP 503 responses as authentication; they are temporary fail-closed guards.
+
+### Authentication acceptance tests
+
+- Missing Authorization header returns 401.
+- Malformed, expired, wrong-issuer, wrong-audience, wrong-algorithm, and invalid-signature tokens return 401.
+- Valid token resolves the principal from its verified subject; client-provided user IDs and roles are ignored.
+- Workspace access requires a current membership record; removed members lose access on the next request.
+- A user cannot read or mutate data belonging to another workspace by guessing a UUID.
+- No endpoint returns a user, role, workspace, or successful mutation when identity or authorization cannot be established.
+

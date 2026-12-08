@@ -1,14 +1,38 @@
-import {useState} from 'react';
-import {Link,useNavigate} from 'react-router-dom';
-import {Brand} from '../components/Brand';
-import {Mascot} from '../components/Mascot';
-import {authService} from '../services/auth.service';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Brand } from '../components/Brand';
+import { Mascot } from '../components/Mascot';
+import { ShieldAlert } from 'lucide-react';
 
-type AuthMode='login'|'register'|'forgot'|'reset';
-export function AuthPage({mode}:{mode:AuthMode}){
- const [name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('');const navigate=useNavigate();
- const title=mode==='register'?'Make yourself at home.':mode==='forgot'?'A fresh start.':mode==='reset'?'Set a new password.':'Good to have you back.';
- const description=mode==='forgot'?'We will show a demo reset confirmation.':mode==='reset'?'Password reset is a demonstration screen only.':mode==='register'?'Create a demo account and find your flow.':'Sign in to the local demo workspace.';
- const submit=async(event:React.FormEvent<HTMLFormElement>)=>{event.preventDefault();setBusy(true);setError('');try{if(mode==='forgot'){const result=await authService.forgotPassword(email);setNotice(result.message)}else if(mode==='reset'){setNotice('Password reset is not connected in this demo. No password was changed.')}else if(mode==='register'){const result=await authService.register(name,email,password);setNotice(result.message)}else{await authService.login(email,password);navigate('/')}}catch(reason){setError(reason instanceof Error?reason.message:'The request failed. Please try again.')}finally{setBusy(false)}};
- return <div className="auth-page"><div className="auth-aside"><Brand/><div><div className="auth-quote">A little more room to think, and everything starts to find its place.</div><span>YOUR WORK, AT YOUR OWN PACE</span></div><Mascot animated className="auth-mascot" alt="Blue Flowspace mascot reading a notebook"/></div><div className="auth-main"><div className="auth-box"><span className="auth-mobile-brand"><Brand/><Mascot animated className="auth-mobile-mascot" alt="Blue Flowspace mascot reading a notebook"/></span><div className="eyebrow">WELCOME TO FLOWSPACE</div><h1>{title}</h1><p>{description}</p>{notice?<div className="sent-message" role="status">{notice}<button onClick={()=>navigate('/login')}>Back to sign in</button></div>:<form onSubmit={submit}>{mode==='register'&&<label>Your name<input autoComplete="name" required value={name} onChange={event=>setName(event.target.value)} placeholder="Maya Chen"/></label>}<label>Email address<input autoComplete="email" required type="email" value={email} onChange={event=>setEmail(event.target.value)} placeholder="you@example.com"/></label>{mode!=='forgot'&&<label>Password<input autoComplete={mode==='login'?'current-password':'new-password'} required type="password" value={password} onChange={event=>setPassword(event.target.value)} placeholder="At least 8 characters" minLength={8}/></label>}{mode==='login'&&<div className="forgot-link"><Link to="/forgot-password">Forgot password?</Link></div>}{error&&<p className="auth-error" role="alert">{error}</p>}<button className="primary-btn auth-submit" disabled={busy}>{busy?'Working?':mode==='forgot'?'Send reset link':mode==='reset'?'Save new password':mode==='register'?'Create demo account':'Sign in to demo'}</button><div className="auth-switch">{mode==='register'?'Already have an account?':mode==='forgot'||mode==='reset'?'Remember your password?':'New to Flowspace?'} <Link to={mode==='register'||mode==='forgot'||mode==='reset'?'/login':'/register'}>{mode==='register'||mode==='forgot'||mode==='reset'?'Sign in':'Create an account'}</Link></div><small className="mock-auth-note">Demonstration only ? no account or session is created</small></form>}</div></div></div>
+type AuthMode = 'login' | 'register' | 'forgot' | 'reset';
+
+export function AuthPage({ mode }: { mode: AuthMode }) {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+  const title = mode === 'register' ? 'Create your account.' : mode === 'forgot' ? 'Reset your password.' : mode === 'reset' ? 'Choose a new password.' : 'Welcome back.';
+  const message = 'Authentication is temporarily unavailable while Flowspace is being connected to its identity provider. No demo account or simulated session is accepted.';
+
+  return (
+    <div className="auth-page">
+      <div className="auth-aside">
+        <Brand />
+        <div><div className="auth-quote">A little more room to think, and everything starts to find its place.</div><span>YOUR WORK, AT YOUR OWN PACE</span></div>
+        <Mascot animated className="auth-mascot" alt="Flowspace mascot reading a notebook" />
+      </div>
+      <div className="auth-main">
+        <div className="auth-box">
+          <span className="auth-mobile-brand"><Brand /><Mascot animated className="auth-mobile-mascot" alt="Flowspace mascot" /></span>
+          <div className="eyebrow">WELCOME TO FLOWSPACE</div>
+          <h1>{title}</h1>
+          <div className="demo-notice" role="alert"><ShieldAlert size={18} /><span>{message}</span></div>
+          <form onSubmit={(event) => { event.preventDefault(); setError(message); }}>
+            <label>Email address<input autoComplete="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" disabled /></label>
+            {error && <p className="auth-error" role="alert">{error}</p>}
+            <button className="primary-btn auth-submit" type="button" disabled>Authentication unavailable</button>
+          </form>
+          <div className="auth-switch"><Link to="/login">Return to sign in</Link></div>
+        </div>
+      </div>
+    </div>
+  );
 }

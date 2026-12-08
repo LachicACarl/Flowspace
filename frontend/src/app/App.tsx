@@ -10,6 +10,7 @@ const EditorPage = lazy(() => import('../pages/Editor').then(module => ({ defaul
 const TasksPage = lazy(() => import('../pages/Tasks').then(module => ({ default: module.TasksPage })));
 const DatabasePage = lazy(() => import('../pages/Database').then(module => ({ default: module.DatabasePage })));
 const AdminPage = lazy(() => import('../pages/Admin').then(module => ({ default: module.AdminPage })));
+const SettingsPage = lazy(() => import('../pages/Settings').then(module => ({ default: module.SettingsPage })));
 const queryClient = new QueryClient();
 const Loading = () => <div className="module-state module-loading" role="status"><Mascot animated className="loading-mascot" alt="" /><span>Loading workspace view…</span></div>;
 
@@ -27,7 +28,7 @@ export default function App() {
           <Route path="/tasks" element={<Suspense fallback={<Loading />}><TasksPage /></Suspense>} />
           <Route path="/databases" element={<Suspense fallback={<Loading />}><DatabasePage /></Suspense>} />
           <Route path="/settings/accounts" element={<Suspense fallback={<Loading />}><AdminPage /></Suspense>} />
-          <Route path="/settings" element={<Suspense fallback={<Loading />}><AdminPage /></Suspense>} />
+          <Route path="/settings" element={<Suspense fallback={<Loading />}><SettingsPage /></Suspense>} />
           <Route path="/pages" element={<GenericPage title="Private pages" subtitle="Your quiet corner of the workspace." />} />
           <Route path="/notes" element={<GenericPage title="Quick notes" subtitle="Catch a thought before it drifts away." />} />
           <Route path="/shared" element={<GenericPage title="Shared pages" subtitle="Good work gets even better together." />} />
